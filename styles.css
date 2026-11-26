@@ -1,0 +1,1187 @@
+:root {
+  --bg-main: #070a10;
+  --bg-panel: #0e131e;
+  --bg-card: #141b29;
+  --bg-elevated: #1c2538;
+  --border: #27334b;
+  --border-bright: #3d4f73;
+  --text-main: #e6edf7;
+  --text-muted: #8e9fb9;
+  --ivory: #f4efe6;
+
+  /* CORES DAS ERAS / PERÍODOS (IDÊNTICAS NAS ESPÉCIES E NOS WIDGETS) */
+  --cenozoic: #38bdf8;
+  --cretaceous: #a855f7;
+  --jurassic: #ff3b3b;
+  --triassic: #ff2e93;
+  --paleozoic: #ff8c00;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-main);
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    radial-gradient(circle at 18% 0%, rgba(56, 189, 248, 0.08), transparent 42%),
+    radial-gradient(circle at 82% 8%, rgba(168, 85, 247, 0.07), transparent 42%);
+  background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.period-cenozoic   { --period-color: var(--cenozoic); }
+.period-cretaceous { --period-color: var(--cretaceous); }
+.period-jurassic   { --period-color: var(--jurassic); }
+.period-triassic   { --period-color: var(--triassic); }
+.period-paleozoic  { --period-color: var(--paleozoic); }
+
+/* CABEÇALHO E ABAS */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: rgba(7, 10, 16, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+.header-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.brand-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--cenozoic);
+  letter-spacing: 0.09em;
+  display: block;
+}
+
+.brand-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+}
+
+.main-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.nav-tab {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.54rem 0.92rem;
+  transition: all 0.18s ease;
+}
+
+.nav-tab:hover { border-color: var(--border-bright); color: var(--text-main); }
+
+.nav-tab.active {
+  background: var(--bg-elevated);
+  border-color: var(--cenozoic);
+  color: var(--cenozoic);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+}
+
+.app-main {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 1.35rem 1.5rem 3.2rem;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeInPanel 0.2s ease; }
+
+@keyframes fadeInPanel {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* APRESENTAÇÃO DO PORTFÓLIO (TOPO DA PÁGINA) */
+.author-hero {
+  background: linear-gradient(135deg, rgba(14, 19, 30, 0.98), rgba(20, 27, 41, 0.96));
+  border: 1px solid var(--border-bright);
+  border-left: 4px solid var(--cenozoic);
+  border-radius: 10px;
+  padding: 1.35rem 1.6rem;
+  margin-bottom: 1.35rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+
+.author-avatar-frame {
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  border: 2px solid var(--cenozoic);
+  background: #06090f;
+  box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.author-avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.author-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 30% 25%, #1c2538, #070a10);
+  color: var(--cenozoic);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.author-avatar-fallback span { font-size: 1.45rem; font-weight: 700; letter-spacing: 0.08em; }
+.author-avatar-fallback small { font-size: 0.62rem; color: var(--text-muted); margin-top: 0.2rem; }
+
+.author-info { flex: 1; min-width: 0; }
+
+.author-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cenozoic);
+  letter-spacing: 0.07em;
+  display: block;
+  margin-bottom: 0.22rem;
+}
+
+.author-name { font-size: 1.55rem; font-weight: 700; color: var(--text-main); line-height: 1.2; margin-bottom: 0.2rem; }
+.author-role { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--ivory); margin-bottom: 0.6rem; }
+.author-bio { font-size: 0.93rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 0.8rem; }
+.author-bio strong { color: var(--text-main); }
+
+.author-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+
+.author-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.24rem 0.6rem;
+}
+
+/* WIDGETS DAS ERAS (MESMAS CORES DAS ESPÉCIES) */
+.era-widgets-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.95rem;
+}
+
+.era-widget-btn {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--period-color, var(--text-muted));
+  border-radius: 7px;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0.68rem 0.85rem;
+  text-align: left;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.era-widget-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--period-color, var(--cenozoic));
+}
+
+.era-widget-btn.active {
+  background: var(--bg-elevated);
+  border-color: var(--period-color, var(--cenozoic));
+  box-shadow: 0 0 0 1px var(--period-color, var(--cenozoic)), 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.era-widget-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--period-color, var(--text-main));
+  margin-bottom: 0.2rem;
+}
+
+.era-widget-span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+/* BARRAS E CONTROLES */
+.section-toolbar {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem 1.1rem;
+  margin-bottom: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+
+.toolbar-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+}
+
+.tree-instruction-banner {
+  background: rgba(56, 189, 248, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.tree-instruction-banner strong { color: var(--text-main); }
+
+.filter-group { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+
+.filter-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  padding: 0.36rem 0.68rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.16s ease;
+}
+
+.filter-btn:hover { border-color: var(--border-bright); color: var(--text-main); }
+
+.filter-btn.active {
+  background: var(--bg-elevated);
+  border-color: var(--period-color, var(--cenozoic));
+  color: var(--period-color, var(--cenozoic));
+}
+
+.compact-search,
+.search-box input {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.84rem;
+  padding: 0.42rem 0.75rem;
+}
+
+.compact-search { width: 225px; }
+.compact-search:focus,
+.search-box input:focus { outline: none; border-color: var(--cenozoic); }
+
+/* MARCADORES CRONOLÓGICOS E ESTRATOS DA ÁRVORE (TOPO = RECENTE -> BASE = ANTIGO) */
+.chrono-pole-banner {
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chrono-pole-top {
+  border-top: 3px solid var(--cenozoic);
+  color: var(--cenozoic);
+  margin-bottom: 1.15rem;
+}
+
+.chrono-pole-bottom {
+  border-bottom: 3px solid var(--paleozoic);
+  color: var(--paleozoic);
+  margin-top: 1.15rem;
+}
+
+.phylogeny-wrapper { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.period-stratum {
+  background: rgba(14, 19, 30, 0.96);
+  border: 1px solid var(--border-bright);
+  border-left: 4px solid var(--period-color);
+  border-radius: 10px;
+  padding: 1.35rem 1.45rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  transition: opacity 0.2s ease;
+}
+
+.period-stratum.stratum-dimmed { opacity: 0.28; }
+
+.stratum-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.65rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.stratum-header-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.stratum-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--period-color);
+}
+
+.stratum-era-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 1px solid var(--period-color);
+  border-radius: 4px;
+  padding: 0.16rem 0.55rem;
+}
+
+.stratum-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* CONJUNTOS DO MESMO PERÍODO AGRUPADOS LADO A LADO COM ESPAÇAMENTO FOLGADO */
+.stratum-clusters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.clade-cluster-card {
+  background: rgba(20, 27, 41, 0.86);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--period-color);
+  border-radius: 8px;
+  padding: 1.05rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.clade-cluster-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(39, 51, 75, 0.7);
+}
+
+.clade-cluster-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.clade-lineage-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  color: var(--period-color);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-bright);
+  border-radius: 4px;
+  padding: 0.14rem 0.48rem;
+}
+
+.clade-body.collapsed { display: none; }
+
+.clade-species-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 0.85rem;
+}
+
+.clade-evolution-links {
+  margin-top: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* PONTE ARCHAEOPTERYX <-> AVES MODERNAS */
+.avian-bridge-card {
+  margin-top: 0.65rem;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(255, 59, 59, 0.12));
+  border: 1px solid var(--cenozoic);
+  border-radius: 7px;
+  padding: 0.82rem 0.95rem;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.avian-bridge-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.22);
+}
+
+.avian-bridge-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cenozoic);
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.avian-bridge-desc {
+  font-size: 0.79rem;
+  color: var(--text-main);
+  display: block;
+  line-height: 1.45;
+}
+
+.avian-bridge-action {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ivory);
+  background: var(--bg-card);
+  border: 1px solid var(--cenozoic);
+  border-radius: 4px;
+  padding: 0.3rem 0.6rem;
+  white-space: nowrap;
+}
+
+/* CONECTOR VERTICAL ENTRE ESTRATOS */
+.stratum-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0.35rem 0;
+}
+
+.stratum-connector-line {
+  width: 2px;
+  height: 22px;
+  background: var(--border-bright);
+}
+
+.stratum-connector-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.71rem;
+  color: var(--text-muted);
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: 999px;
+  padding: 0.22rem 0.9rem;
+}
+
+/* CARD DE ESPÉCIE NA ÁRVORE (APENAS SILHUETA + NOME COLORIDO POR ERA/PERÍODO) */
+.tree-species-card {
+  background: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.68rem 0.85rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.82rem;
+  text-align: left;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease;
+  width: 100%;
+}
+
+.tree-species-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--period-color);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--period-color);
+}
+
+.tree-species-card.dimmed { opacity: 0.18; }
+
+.tree-silhouette-box {
+  width: 84px;
+  height: 48px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #06090f;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 3px;
+}
+
+.tree-silhouette-box svg { width: 100%; height: 100%; display: block; }
+
+.tree-species-name {
+  font-size: 0.89rem;
+  font-weight: 700;
+  font-style: italic;
+  color: var(--period-color);
+  line-height: 1.25;
+  display: block;
+}
+
+.tree-period-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.67rem;
+  color: var(--text-muted);
+  display: block;
+  margin-top: 0.16rem;
+}
+
+/* ABA LINHAGENS + WIDGETS DAS ERAS (MESMAS CORES DAS ESPÉCIES) */
+.linhagens-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 365px;
+  gap: 1.45rem;
+  align-items: start;
+}
+
+.linhagens-column { display: flex; flex-direction: column; gap: 1.05rem; }
+
+.linhagem-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.3rem 1.45rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.linhagem-card.highlighted {
+  border-color: var(--cenozoic);
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35), 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+.linhagem-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 0.72rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.linhagem-card-header h3 { font-family: 'JetBrains Mono', monospace; font-size: 1.02rem; color: var(--text-main); }
+
+.linhagem-era-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--cenozoic);
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  padding: 0.18rem 0.52rem;
+  border-radius: 4px;
+}
+
+.linhagem-desc { color: var(--text-main); font-size: 0.94rem; margin-bottom: 0.9rem; }
+
+.linhagem-reps-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.78rem 0.95rem;
+}
+
+.linhagem-reps-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-bottom: 0.48rem;
+  display: block;
+}
+
+.reps-list { display: flex; flex-wrap: wrap; gap: 0.48rem; }
+
+.rep-pill {
+  font-size: 0.82rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+}
+
+.rep-pill.interactive {
+  cursor: pointer;
+  border-color: var(--period-color, var(--border-bright));
+  color: var(--period-color, var(--text-main));
+  transition: all 0.18s ease;
+}
+
+.rep-pill.interactive:hover {
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+.mapas-sidebar {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.1rem;
+  position: sticky;
+  top: 94px;
+}
+
+.sidebar-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.68rem;
+  margin-bottom: 0.9rem;
+}
+
+.sidebar-header p { font-size: 0.79rem; color: var(--text-muted); margin-top: 0.24rem; }
+.mapas-stack { display: flex; flex-direction: column; gap: 0.88rem; }
+
+.mapa-widget {
+  background: var(--bg-card);
+  border: 1px solid var(--period-color);
+  border-left: 4px solid var(--period-color);
+  border-radius: 7px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.mapa-widget:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 0 1px var(--period-color);
+}
+
+.mapa-widget-banner {
+  padding: 0.45rem 0.78rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--period-color);
+}
+
+.mapa-widget img {
+  width: 100%;
+  height: 145px;
+  object-fit: cover;
+  display: block;
+  background: #04060a;
+}
+
+.mapa-widget-body { padding: 0.62rem 0.8rem; }
+.mapa-widget-body p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.44; }
+
+/* ABA ESPÉCIES */
+.especies-toolbar { gap: 0.85rem; }
+.search-box { display: flex; align-items: center; flex: 1 1 250px; }
+.search-box input { width: 100%; }
+
+.especies-layout {
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: start;
+}
+
+.especies-roster-panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  position: sticky;
+  top: 94px;
+}
+
+.roster-header {
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mono-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 0.14rem 0.52rem;
+  border-radius: 4px;
+}
+
+.especies-roster {
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.roster-item {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(39, 51, 75, 0.6);
+  border-left: 3px solid transparent;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 0.7rem 0.92rem;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  transition: background 0.15s ease;
+}
+
+.roster-item:hover { background: rgba(255, 255, 255, 0.03); }
+.roster-item.active { background: var(--bg-elevated); border-left-color: var(--period-color); }
+
+.roster-name {
+  font-style: italic;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--period-color);
+  display: block;
+}
+
+.roster-sub { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted); }
+.roster-diet { font-size: 0.95rem; flex-shrink: 0; }
+
+.especie-detalhe-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--period-color);
+  border-radius: 8px;
+  padding: 1.6rem;
+}
+
+.detalhe-top-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.95rem;
+}
+
+.period-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.25rem 0.68rem;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--period-color);
+  color: var(--period-color);
+}
+
+.jump-lineage-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: 5px;
+  color: var(--text-main);
+  cursor: pointer;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  padding: 0.34rem 0.72rem;
+  transition: all 0.18s ease;
+}
+
+.jump-lineage-btn:hover { border-color: var(--cenozoic); color: var(--cenozoic); }
+
+.detalhe-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.95rem;
+}
+
+.detalhe-title-row h2 {
+  font-size: 1.78rem;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--period-color);
+}
+
+.diet-badge {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  padding: 0.3rem 0.68rem;
+}
+
+.avian-evolution-callout {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(255, 59, 59, 0.1));
+  border: 1px solid var(--cenozoic);
+  border-radius: 7px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.avian-evolution-callout p {
+  font-size: 0.86rem;
+  color: var(--text-main);
+  flex: 1 1 320px;
+}
+
+.discovery-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.85rem 1.05rem;
+  margin-bottom: 1.15rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+.meta-field span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  display: block;
+}
+
+.meta-field strong { font-size: 0.92rem; color: var(--text-main); }
+
+.detalhe-visual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.85fr);
+  gap: 1.15rem;
+  margin-bottom: 1.2rem;
+}
+
+.paleoart-frame {
+  background: #05070b;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.paleoart-frame img {
+  width: 100%;
+  max-height: 390px;
+  object-fit: contain;
+  background: #05070b;
+  display: block;
+}
+
+.paleoart-fallback-box {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem 1.2rem;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+}
+
+.paleoart-fallback-box svg {
+  width: 210px;
+  height: 105px;
+}
+
+.paleoart-fallback-box strong {
+  color: var(--cenozoic);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.paleoart-caption {
+  padding: 0.56rem 0.85rem;
+  border-top: 1px solid var(--border);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.paleoart-caption a { color: var(--cenozoic); text-decoration: none; }
+.paleoart-caption a:hover { text-decoration: underline; }
+
+.anatomy-box {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.anatomy-box-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  width: 100%;
+  text-align: left;
+}
+
+.anatomy-svg-stage {
+  width: 100%;
+  height: 195px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.anatomy-svg-stage svg { width: 100%; height: 100%; max-width: 260px; }
+
+.anatomy-legend {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  display: flex;
+  gap: 0.9rem;
+}
+
+.biometrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.bio-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.75rem 0.95rem;
+}
+
+.bio-card span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.bio-card strong { font-family: 'JetBrains Mono', monospace; font-size: 0.95rem; color: var(--period-color); }
+
+.detalhe-description {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 1.15rem 1.25rem;
+}
+
+.detalhe-description h3 {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--cenozoic);
+  margin-bottom: 0.55rem;
+  text-transform: uppercase;
+}
+
+.detalhe-description p { font-size: 0.96rem; color: var(--text-main); line-height: 1.72; }
+
+/* ABA FONTES & CRÉDITOS */
+.fontes-container { display: flex; flex-direction: column; gap: 1.35rem; }
+
+.fontes-portals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1rem;
+}
+
+.portal-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.1rem 1.2rem;
+}
+
+.portal-card h3 { font-family: 'JetBrains Mono', monospace; font-size: 0.94rem; color: var(--cenozoic); margin-bottom: 0.35rem; }
+.portal-card p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.65rem; }
+.portal-card a { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: var(--text-main); text-decoration: none; border-bottom: 1px dashed var(--cenozoic); }
+.portal-card a:hover { color: var(--cenozoic); }
+
+.credits-table-wrap {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.credits-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.credits-table th, .credits-table td { padding: 0.72rem 1rem; border-bottom: 1px solid var(--border); text-align: left; }
+.credits-table th { background: var(--bg-card); font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--cenozoic); text-transform: uppercase; }
+.credits-table td a { color: var(--cenozoic); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; }
+.credits-table td a:hover { text-decoration: underline; }
+
+/* MODAIS TERMINAL */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 5, 9, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 500;
+}
+
+.modal-backdrop.hidden { display: none !important; }
+
+.terminal-dialog {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-bright);
+  border-radius: 8px;
+  max-width: 550px;
+  width: 100%;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+  overflow: hidden;
+}
+
+.map-dialog { max-width: 940px; }
+
+.terminal-dialog-bar {
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 0.68rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--cenozoic);
+}
+
+.icon-close {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0.16rem 0.48rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.icon-close:hover { color: var(--text-main); border-color: var(--text-main); }
+
+.terminal-dialog-body { padding: 1.45rem; }
+.terminal-prompt { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.25rem; }
+.choice-species-name { font-size: 1.5rem; font-style: italic; margin-bottom: 0.22rem; }
+.choice-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 1rem; }
+.choice-question { font-size: 0.95rem; margin-bottom: 1.15rem; }
+.choice-actions { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.choice-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border-bright);
+  border-radius: 6px;
+  color: var(--text-main);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.88rem 1rem;
+  text-align: left;
+  transition: all 0.18s ease;
+}
+
+.choice-btn:hover { background: var(--bg-elevated); border-color: var(--cenozoic); transform: translateX(3px); }
+.btn-code { font-family: 'JetBrains Mono', monospace; font-size: 0.86rem; font-weight: 700; color: var(--cenozoic); }
+.choice-btn strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.84rem; }
+.choice-btn small { color: var(--text-muted); font-size: 0.8rem; }
+
+.map-dialog-body { padding: 1rem; background: #04060a; }
+.map-dialog-body img { width: 100%; max-height: 74vh; object-fit: contain; display: block; margin: 0 auto; }
+.map-caption { margin-top: 0.78rem; font-size: 0.86rem; color: var(--text-muted); text-align: center; }
+
+@media (max-width: 1024px) {
+  .linhagens-grid, .especies-layout { grid-template-columns: 1fr; }
+  .mapas-sidebar, .especies-roster-panel { position: static; }
+  .especies-roster { max-height: 280px; }
+  .detalhe-visual-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .author-hero { flex-direction: column; text-align: center; padding: 1.25rem; }
+  .author-tags { justify-content: center; }
+  .biometrics-grid { grid-template-columns: 1fr; }
+  .stratum-clusters-grid { grid-template-columns: 1fr; }
+}

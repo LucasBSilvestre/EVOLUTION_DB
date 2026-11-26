@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EVOLUTION_DB // Portfólio de Lucas Barbosa Silvestre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; background: #070a10; color: #e6edf7; font-family: 'Inter', system-ui, sans-serif; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .modal-backdrop.hidden { display: none !important; }
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="brand-kicker">SYS.PALEO // BANCO FILOGENÉTICO &amp; PALEOBIOLÓGICO</span>
+        <h1 class="brand-title">EVOLUTION_DB</h1>
+      </div>
+
+      <nav class="main-nav" role="tablist" aria-label="Navegação principal">
+        <button type="button" class="nav-tab active" data-tab="arvore" role="tab" aria-selected="true">
+          01. ÁRVORE GENEALÓGICA
+        </button>
+        <button type="button" class="nav-tab" data-tab="linhagens" role="tab" aria-selected="false">
+          02. LINHAGENS
+        </button>
+        <button type="button" class="nav-tab" data-tab="especies" role="tab" aria-selected="false">
+          03. ESPÉCIES (56)
+        </button>
+        <button type="button" class="nav-tab" data-tab="fontes" role="tab" aria-selected="false">
+          04. FONTES &amp; CRÉDITOS
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- APRESENTAÇÃO DO PORTFÓLIO (PRIMEIRA SEÇÃO DA PÁGINA) -->
+    <section class="author-hero" aria-label="Apresentação do autor">
+      <div class="author-avatar-frame">
+        <img
+          src="img/perfil.jpg"
+          alt="Foto de perfil de Lucas Barbosa Silvestre"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <div class="author-avatar-fallback" aria-hidden="true">
+          <span>LBS</span>
+          <small>img/perfil.jpg</small>
+        </div>
+      </div>
+
+      <div class="author-info">
+        <span class="author-kicker">PORTFÓLIO ACADÊMICO // DESENVOLVIMENTO WEB &amp; PALEONTOLOGIA</span>
+        <h2 class="author-name">Lucas Barbosa Silvestre</h2>
+        <p class="author-role">Estudante de CST em Análise e Desenvolvimento de Sistemas — UDF (Centro Universitário do Distrito Federal)</p>
+        <p class="author-bio">
+          Olá! Sou Lucas Barbosa Silvestre, graduando em Análise e Desenvolvimento de Sistemas na UDF e entusiasta da paleontologia como hobby. Desenvolvi o <strong>EVOLUTION_DB</strong> unindo arquitetura front-end, modelagem de dados taxonômicos e ilustração vetorial anatômica para catalogar a evolução dos vertebrados e das primeiras plantas com flores através das eras geológicas.
+        </p>
+        <div class="author-tags">
+          <span class="author-tag">UDF • CST Análise e Desenvolvimento de Sistemas</span>
+          <span class="author-tag">Hobby: Paleontologia &amp; Evolução</span>
+          <span class="author-tag">HTML5 • CSS3 • JavaScript • SVG</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 01: ÁRVORE GENEALÓGICA (ESQUELETO DE CIMA/MAIS RECENTE PARA BAIXO/MAIS ANTIGO) -->
+    <section id="tab-arvore" class="tab-panel active" role="tabpanel">
+      <div id="tree-period-filters" class="era-widgets-strip" aria-label="Widgets das Eras Geológicas">
+        <button type="button" class="era-widget-btn active" data-period="all">
+          <div class="era-widget-top">
+            <span>TODAS AS ERAS</span>
+            <span>56 TÁXONS</span>
+          </div>
+          <span class="era-widget-span">538 Ma – Atual</span>
+        </button>
+
+        <button type="button" class="era-widget-btn period-cenozoic" data-period="cenozoic">
+          <div class="era-widget-top">
+            <span>CENOZOICO</span>
+            <span>7</span>
+          </div>
+          <span class="era-widget-span">66 Ma – Atual (Mais Recente)</span>
+        </button>
+
+        <button type="button" class="era-widget-btn period-cretaceous" data-period="cretaceous">
+          <div class="era-widget-top">
+            <span>CRETÁCEO</span>
+            <span>17</span>
+          </div>
+          <span class="era-widget-span">145 – 66 Ma</span>
+        </button>
+
+        <button type="button" class="era-widget-btn period-jurassic" data-period="jurassic">
+          <div class="era-widget-top">
+            <span>JURÁSSICO</span>
+            <span>12</span>
+          </div>
+          <span class="era-widget-span">201 – 145 Ma</span>
+        </button>
+
+        <button type="button" class="era-widget-btn period-triassic" data-period="triassic">
+          <div class="era-widget-top">
+            <span>TRIÁSSICO</span>
+            <span>15</span>
+          </div>
+          <span class="era-widget-span">252 – 201 Ma</span>
+        </button>
+
+        <button type="button" class="era-widget-btn period-paleozoic" data-period="paleozoic">
+          <div class="era-widget-top">
+            <span>PALEOZOICO</span>
+            <span>5</span>
+          </div>
+          <span class="era-widget-span">538 – 252 Ma (Mais Antigo)</span>
+        </button>
+      </div>
+
+      <div class="section-toolbar">
+        <span class="toolbar-label">ESQUELETO FILOGENÉTICO: TOPO (MAIS RECENTE) &rarr; BASE (MAIS ANTIGO)</span>
+        <div class="toolbar-group">
+          <input type="search" id="tree-search" class="compact-search" placeholder="Localizar táxon na árvore..." aria-label="Localizar táxon na árvore" />
+          <button type="button" id="toggle-all-clades" class="filter-btn">Recolher / Expandir Clados</button>
+        </div>
+      </div>
+
+      <p class="tree-instruction-banner">
+        Clique em qualquer espécime da árvore para escolher entre visualizar sua <strong>Linhagem Evolutiva</strong> ou abrir a <strong>Ficha da Espécie</strong>.
+      </p>
+
+      <div class="chrono-pole-banner chrono-pole-top">
+        <span>&#9650; TOPO DA ÁRVORE — MAIS RECENTE (ERA CENOZOICA &amp; CLADOS DERIVADOS)</span>
+        <span>66 Ma – ATUAL</span>
+      </div>
+
+      <div id="tree-root" class="phylogeny-wrapper"></div>
+
+      <div class="chrono-pole-banner chrono-pole-bottom">
+        <span>&#9660; BASE DA ÁRVORE — MAIS ANTIGO (ERA PALEOZOICA // RAIZ VERTEBRATA)</span>
+        <span>538 – 252 Ma</span>
+      </div>
+    </section>
+
+    <!-- ABA 02: LINHAGENS + WIDGETS DAS ERAS / MAPAS PALEOGEOGRÁFICOS -->
+    <section id="tab-linhagens" class="tab-panel" role="tabpanel">
+      <div class="linhagens-grid">
+        <div id="linhagens-list" class="linhagens-column"></div>
+
+        <aside class="mapas-sidebar" aria-label="Widgets das Eras e Mapas Paleogeográficos">
+          <div class="sidebar-header">
+            <span class="toolbar-label">WIDGETS DAS ERAS // DERIVA CONTINENTAL</span>
+            <p>Ordenados do mais recente (topo) ao mais antigo (base), nas mesmas cores das espécies. Clique para ampliar.</p>
+          </div>
+          <div id="mapas-list" class="mapas-stack"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABA 03: ESPÉCIES -->
+    <section id="tab-especies" class="tab-panel" role="tabpanel">
+      <div class="section-toolbar especies-toolbar">
+        <div class="search-box">
+          <input type="search" id="species-search" placeholder="Buscar por espécie, paleontólogo ou ano..." aria-label="Buscar espécie" />
+        </div>
+
+        <div class="toolbar-group">
+          <span class="toolbar-label">ERA / PERÍODO:</span>
+          <div id="species-period-filters" class="filter-group">
+            <button type="button" class="filter-btn active" data-period="all">Todos</button>
+            <button type="button" class="filter-btn period-cenozoic" data-period="cenozoic">Cenozoico</button>
+            <button type="button" class="filter-btn period-cretaceous" data-period="cretaceous">Cretáceo</button>
+            <button type="button" class="filter-btn period-jurassic" data-period="jurassic">Jurássico</button>
+            <button type="button" class="filter-btn period-triassic" data-period="triassic">Triássico</button>
+            <button type="button" class="filter-btn period-paleozoic" data-period="paleozoic">Paleozoico</button>
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <span class="toolbar-label">DIETA:</span>
+          <div id="species-diet-filters" class="filter-group">
+            <button type="button" class="filter-btn active" data-diet="all">Todas</button>
+            <button type="button" class="filter-btn" data-diet="carnivoro">🥩 Carnívoros</button>
+            <button type="button" class="filter-btn" data-diet="herbivoro">🌿 Herbívoros</button>
+            <button type="button" class="filter-btn" data-diet="onivoro">🥩🌿 Onívoros</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="especies-layout">
+        <aside class="especies-roster-panel">
+          <div class="roster-header">
+            <span class="toolbar-label">CATÁLOGO TAXONÔMICO</span>
+            <span id="roster-count" class="mono-badge">56</span>
+          </div>
+          <div id="especies-roster" class="especies-roster"></div>
+        </aside>
+
+        <article id="especie-detalhe" class="especie-detalhe-card"></article>
+      </div>
+    </section>
+
+    <!-- ABA 04: FONTES & CRÉDITOS -->
+    <section id="tab-fontes" class="tab-panel" role="tabpanel">
+      <div id="fontes-content" class="fontes-container"></div>
+    </section>
+  </main>
+
+  <!-- MODAL DE ESCOLHA AO CLICAR NA ÁRVORE -->
+  <div id="choice-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="choice-title">
+    <div class="terminal-dialog">
+      <div class="terminal-dialog-bar">
+        <span>NAV_PROMPT // SELEÇÃO DE DESTINO</span>
+        <button type="button" id="close-choice-modal" class="icon-close" aria-label="Fechar janela">ESC</button>
+      </div>
+      <div class="terminal-dialog-body">
+        <p class="terminal-prompt">&gt; TÁXON SELECIONADO NA ÁRVORE:</p>
+        <h2 id="choice-title" class="choice-species-name"></h2>
+        <p id="choice-subtitle" class="choice-meta"></p>
+        <p class="choice-question">Você gostaria de visualizar a linhagem evolutiva deste animal ou a ficha detalhada da espécie?</p>
+        <div class="choice-actions">
+          <button type="button" id="btn-go-linhagem" class="choice-btn">
+            <span class="btn-code">[01]</span>
+            <div>
+              <strong>VER LINHAGEM DO ANIMAL</strong>
+              <small id="btn-linhagem-label">Abrir clado evolutivo na aba Linhagens</small>
+            </div>
+          </button>
+          <button type="button" id="btn-go-especie" class="choice-btn">
+            <span class="btn-code">[02]</span>
+            <div>
+              <strong>VER ESPÉCIE EM SI</strong>
+              <small>Abrir paleoarte, biometria, descoberta e hábitos na aba Espécies</small>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE AMPLIAÇÃO DE MAPA PALEOGEOGRÁFICO -->
+  <div id="map-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="map-modal-title">
+    <div class="terminal-dialog map-dialog">
+      <div class="terminal-dialog-bar">
+        <span id="map-modal-title">MAPA PALEOGEOGRÁFICO</span>
+        <button type="button" id="close-map-modal" class="icon-close" aria-label="Fechar mapa">ESC</button>
+      </div>
+      <div class="map-dialog-body">
+        <img id="map-modal-img" src="" alt="" />
+        <p id="map-modal-caption" class="map-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
